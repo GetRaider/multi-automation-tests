@@ -1,6 +1,6 @@
 import { Locator } from "@playwright/test";
 
-import { BaseElement } from "../index.elements";
+import { BaseElement } from "../base/base.element";
 import { loggerHelper } from "@helpers/index.helpers";
 
 const log = loggerHelper.get("InputElement");
@@ -8,6 +8,10 @@ const log = loggerHelper.get("InputElement");
 export class InputElement extends BaseElement {
   constructor(protected override element: Locator) {
     super(element);
+  }
+
+  async getType(): Promise<string> {
+    return this.element.getAttribute("type");
   }
 
   async fill(

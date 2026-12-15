@@ -1,5 +1,6 @@
 import { loggerHelper } from "@helpers/logger/logger.helper";
-import { IDropdownArgs, BaseElement } from "../index.elements";
+import { BaseElement } from "../base/base.element";
+import { IDropdownArgs } from "./dropdown.element.types";
 
 const logger = loggerHelper.get("DropdownElement");
 

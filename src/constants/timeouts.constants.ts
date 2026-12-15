@@ -15,6 +15,7 @@ export const timeouts = {
   get action(): number {
     return this.xxxs;
   },
+  cookieBanner: 4_000,
   animation: 250,
   xxxxs: 500,
   xxxs: 1_000,

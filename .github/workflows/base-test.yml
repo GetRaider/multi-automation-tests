@@ -1,0 +1,135 @@
+name: Base Test
+
+on:
+  workflow_call:
+    inputs:
+      APP:
+        description: "App name"
+        type: string
+        required: true
+      ENV:
+        description: "Environment"
+        type: string
+        required: false
+        default: prod
+      SPEC_NAMES:
+        description: "Spec file names, comma-separated. Empty runs every spec for the app and type."
+        type: string
+        required: false
+        default: ""
+      SPECS_TYPE:
+        description: "web or api"
+        type: string
+        required: false
+        default: web
+      SPECS_FOLDER_NAME:
+        description: "Folder under the app specs directory"
+        type: string
+        required: false
+        default: ""
+      IS_PARALLEL_RUN:
+        description: "Run specs in parallel"
+        type: string
+        required: false
+        default: "false"
+      CUSTOM_WEB_URL:
+        description: "Custom web url"
+        type: string
+        required: false
+        default: ""
+      CUSTOM_API_URL:
+        description: "Custom api url"
+        type: string
+        required: false
+        default: ""
+      HTML_REPORT_NAME:
+        description: "Artifact name for the HTML report"
+        type: string
+        required: false
+        default: playwright-report
+      HTML_REPORT_GENERATION:
+        description: "true, false, or onFailure"
+        type: string
+        required: false
+        default: onFailure
+      TESTOMAT_REPORT_GENERATION:
+        description: "Send the run to Testomat"
+        type: string
+        required: false
+        default: "false"
+      TESTOMATIO_TITLE:
+        description: "Testomat run title"
+        type: string
+        required: false
+        default: ""
+      REF:
+        description: "Git ref of this repo to run when a product repo calls the workflow. Ignored for runs started in this repo."
+        type: string
+        required: false
+        default: main
+    secrets:
+      TESTOMAT_API_KEY:
+        description: "Testomat API key"
+        required: false
+      WEBSCRAPER_PASSWORD:
+        description: "Password of the webscraper.io test account"
+        required: false
+      CHECKOUT_TOKEN:
+        description: "Token that can read this repo. Required when a private product repo calls the workflow."
+        required: false
+
+jobs:
+  test:
+    timeout-minutes: 60
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.0-jammy
+    env:
+      APP: ${{ inputs.APP }}
+      ENV: ${{ inputs.ENV }}
+      SPECS_TYPE: ${{ inputs.SPECS_TYPE }}
+      SPEC_NAMES: ${{ inputs.SPEC_NAMES }}
+      SPECS_FOLDER_NAME: ${{ inputs.SPECS_FOLDER_NAME }}
+      IS_PARALLEL_RUN: ${{ inputs.IS_PARALLEL_RUN }}
+      CUSTOM_WEB_URL: ${{ inputs.CUSTOM_WEB_URL }}
+      CUSTOM_API_URL: ${{ inputs.CUSTOM_API_URL }}
+      HTML_REPORT_GENERATION: ${{ inputs.HTML_REPORT_GENERATION }}
+      TESTOMAT_REPORT_GENERATION: ${{ inputs.TESTOMAT_REPORT_GENERATION }}
+      TESTOMAT_API_KEY: ${{ secrets.TESTOMAT_API_KEY }}
+      WEBSCRAPER_PASSWORD: ${{ secrets.WEBSCRAPER_PASSWORD }}
+    steps:
+      # A product repo call checks out that product by default. Pin this suite instead.
+      - name: Checkout
+        if: github.repository == 'GetRaider/multi-automation-tests'
+        uses: actions/checkout@v4
+
+      - name: Checkout automation tests
+        if: github.repository != 'GetRaider/multi-automation-tests'
+        uses: actions/checkout@v4
+        with:
+          repository: GetRaider/multi-automation-tests
+          ref: ${{ inputs.REF }}
+          token: ${{ secrets.CHECKOUT_TOKEN || github.token }}
+
+      - name: Install
+        uses: ./.github/actions/install
+
+      - name: Validate
+        uses: ./.github/actions/validate
+
+      - name: Setup
+        uses: ./.github/actions/setup
+
+      - name: Run Playwright tests
+        id: test
+        run: pnpm exec playwright test
+        env:
+          TESTOMATIO_TITLE: "${{ inputs.TESTOMATIO_TITLE }} by ${{ github.actor }} at: ${{ env.CURRENT_DATETIME }}"
+
+      - name: Upload HTML report
+        if: ${{ steps.test.outcome != 'skipped' && (inputs.HTML_REPORT_GENERATION == 'true' || (failure() && inputs.HTML_REPORT_GENERATION == 'onFailure')) }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.HTML_REPORT_NAME }}
+          path: artifacts/reports/playwright-report/
+          retention-days: 30

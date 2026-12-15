@@ -1,0 +1,68 @@
+name: Regression
+# Manual run, or a product repo calls this on merge to main or on a release.
+# The weekday schedule below stays commented. See README "Called from a product repository".
+
+on:
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      REF:
+        description: Git ref of multi-automation-tests to run
+        type: string
+        required: false
+        default: main
+    secrets:
+      CHECKOUT_TOKEN:
+        required: false
+      TESTOMAT_API_KEY:
+        required: false
+      WEBSCRAPER_PASSWORD:
+        required: false
+  # schedule:
+  #   - cron: "0 4 * * 1-5"
+
+jobs:
+  bbc-web:
+    name: BBC web
+    uses: ./.github/workflows/base-test.yml
+    with:
+      APP: bbc
+      REF: ${{ inputs.REF || 'main' }}
+      ENV: prod
+      SPECS_TYPE: web
+      IS_PARALLEL_RUN: "false"
+      HTML_REPORT_NAME: regression-bbc-web
+      HTML_REPORT_GENERATION: onFailure
+      TESTOMAT_REPORT_GENERATION: "false"
+      TESTOMATIO_TITLE: "[bbc] Regression"
+    secrets: inherit
+
+  typicode-api:
+    name: Typicode api
+    uses: ./.github/workflows/base-test.yml
+    with:
+      APP: typicode
+      REF: ${{ inputs.REF || 'main' }}
+      ENV: prod
+      SPECS_TYPE: api
+      IS_PARALLEL_RUN: "false"
+      HTML_REPORT_NAME: regression-typicode-api
+      HTML_REPORT_GENERATION: onFailure
+      TESTOMAT_REPORT_GENERATION: "false"
+      TESTOMATIO_TITLE: "[typicode] Regression"
+    secrets: inherit
+
+  webscraper-web:
+    name: Webscraper web
+    uses: ./.github/workflows/base-test.yml
+    with:
+      APP: webscraper
+      REF: ${{ inputs.REF || 'main' }}
+      ENV: prod
+      SPECS_TYPE: web
+      IS_PARALLEL_RUN: "false"
+      HTML_REPORT_NAME: regression-webscraper-web
+      HTML_REPORT_GENERATION: onFailure
+      TESTOMAT_REPORT_GENERATION: "false"
+      TESTOMATIO_TITLE: "[webscraper] Regression"
+    secrets: inherit

@@ -6,6 +6,9 @@ import { SignInService } from "../apps/bbc/web/sign-in/sign-in.service";
 import { SignInPage } from "../apps/bbc/web/sign-in/sign-in.page";
 import { SportService } from "../apps/bbc/web/sport/sport.service";
 import { SportPage } from "../apps/bbc/web/sport/sport.page";
+import { LoginService } from "../apps/webscraper/web/login/login.service";
+import { LoginPage } from "../apps/webscraper/web/login/login.page";
+import { ProtectedPage } from "../apps/webscraper/web/login/protected.page";
 import { TodoController } from "../apps/typicode/api/todo/todo.controller";
 import { AuthController } from "@shared-api/controllers/auth/auth.controller";
 import {
@@ -21,6 +24,12 @@ export const appRawServices: AppRawServices = {
     sport: { service: SportService, pages: { page: SportPage } },
   },
   typicode: {},
+  webscraper: {
+    login: {
+      service: LoginService,
+      pages: { page: LoginPage, additionalPages: [ProtectedPage] },
+    },
+  },
 };
 
 export const appRawControllers: AppRawControllers = {
@@ -29,4 +38,5 @@ export const appRawControllers: AppRawControllers = {
     todo: TodoController,
     auth: AuthController,
   },
+  webscraper: {},
 };

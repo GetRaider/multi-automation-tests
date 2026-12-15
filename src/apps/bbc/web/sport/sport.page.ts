@@ -14,7 +14,8 @@ export class SportPage extends BasePage {
   header = new LabelElement(this.elementFinder.testId("masthead"));
   matchButtons = new ElementsList(
     ButtonElement,
-    this.elementFinder.class("ssrcss-53e6q1-StyledHeadToHead e64wp3e0"),
+    // The hash before the name changes on BBC rebuilds. The trailing space skips "...Wrapper".
+    this.elementFinder.class("-StyledHeadToHead ", { exact: false }),
   );
 
   staticElements = [this.header];

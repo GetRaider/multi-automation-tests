@@ -59,7 +59,7 @@ export class EnvHelper {
   }
 
   isCustomApiUrl(): boolean {
-    return Boolean(CUSTOM_WEB_URL?.length);
+    return Boolean(CUSTOM_API_URL?.length);
   }
 }
 

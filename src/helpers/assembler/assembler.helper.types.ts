@@ -31,6 +31,7 @@ export interface IRawService {
 export enum App {
   bbc = "bbc",
   typicode = "typicode",
+  webscraper = "webscraper",
 }
 
 export interface IWebAssemblerConstructor {

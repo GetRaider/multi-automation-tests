@@ -16,12 +16,13 @@ export const test = base.extend<IFixtures>({
     await use(web);
   },
 
-  api: async ({ playwright: { request } }, use) => {
+  api: async ({ playwright }, use) => {
+    const requestContext = await playwright.request.newContext();
     const assembler = new AssemblerHelper({
-      httpClient: new HttpClient(request.newContext()),
+      httpClient: new HttpClient(requestContext),
     });
-    const api = assembler.api();
-    await use(api);
+    await use(assembler.api());
+    await requestContext.dispose();
   },
 });
 

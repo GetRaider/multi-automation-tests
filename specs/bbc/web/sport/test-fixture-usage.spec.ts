@@ -10,7 +10,7 @@ test.describe("Sport section", () => {
 
   test("Some matches are present", async ({ web }) => {
     const allCurrentMatches = await web.app.bbc.sport.getAllCurrentMatches();
-    expect(allCurrentMatches.length).toBeGreaterThanOrEqual(0);
+    expect(allCurrentMatches.length).toBeGreaterThan(0);
     console.debug({ allCurrentMatches });
   });
 

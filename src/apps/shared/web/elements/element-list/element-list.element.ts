@@ -1,7 +1,8 @@
 import { Locator } from "@playwright/test";
 import _ from "lodash";
 
-import { BaseElement, Constructable } from "../index.elements";
+import { BaseElement } from "../base/base.element";
+import { Constructable } from "./element-list.element.types";
 
 export class ElementsList<T extends BaseElement> {
   constructor(

@@ -1,0 +1,57 @@
+name: Smoke
+# Manual run, or a product repo calls this on push of a branch other than main.
+# Pull request and schedule triggers below stay commented. See README "Called from a product repository".
+
+on:
+  workflow_dispatch:
+    inputs:
+      APP:
+        description: App name
+        type: choice
+        default: bbc
+        options:
+          - bbc
+          - typicode
+          - webscraper
+  workflow_call:
+    inputs:
+      APP:
+        description: App name. bbc runs test-fixture-usage. typicode runs todos. webscraper runs login-smoke.
+        type: string
+        required: false
+        default: bbc
+      REF:
+        description: Git ref of multi-automation-tests to run
+        type: string
+        required: false
+        default: main
+    secrets:
+      CHECKOUT_TOKEN:
+        required: false
+      TESTOMAT_API_KEY:
+        required: false
+      WEBSCRAPER_PASSWORD:
+        required: false
+  # pull_request:
+  #   paths-ignore:
+  #     - "**.md"
+  #     - ".gitignore"
+  # schedule:
+  #   - cron: "0 8 * * 1-5"
+
+jobs:
+  smoke:
+    name: Smoke
+    uses: ./.github/workflows/base-test.yml
+    with:
+      APP: ${{ inputs.APP || 'bbc' }}
+      REF: ${{ inputs.REF || 'main' }}
+      ENV: prod
+      SPECS_TYPE: ${{ inputs.APP == 'typicode' && 'api' || 'web' }}
+      SPEC_NAMES: ${{ inputs.APP == 'typicode' && 'todos' || inputs.APP == 'webscraper' && 'login-smoke' || 'test-fixture-usage' }}
+      IS_PARALLEL_RUN: "false"
+      HTML_REPORT_NAME: smoke
+      HTML_REPORT_GENERATION: onFailure
+      TESTOMAT_REPORT_GENERATION: "false"
+      TESTOMATIO_TITLE: "[${{ inputs.APP || 'bbc' }}] Smoke"
+    secrets: inherit
