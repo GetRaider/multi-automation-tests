@@ -1,0 +1,11 @@
+name: Setup
+description: Record the run timestamp used in the Testomat title
+
+runs:
+  using: composite
+  steps:
+    - name: Set current datetime
+      shell: bash
+      run: |
+        CURRENT_DATETIME=$(date +"%Y-%m-%d %H:%M:%S")
+        echo "CURRENT_DATETIME=$CURRENT_DATETIME" >> $GITHUB_ENV

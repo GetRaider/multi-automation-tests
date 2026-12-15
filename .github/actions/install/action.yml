@@ -1,0 +1,23 @@
+name: Install
+description: Setup pnpm and Node, then install dependencies. Checkout the repo before this action.
+
+runs:
+  using: composite
+  steps:
+    - name: Install PNPM
+      uses: pnpm/action-setup@v4
+      with:
+        version: 10.9.0
+
+    - name: Install Node
+      uses: actions/setup-node@v4
+      with:
+        cache: pnpm
+        node-version: 20.18.0
+
+    - name: Install dependencies
+      shell: bash
+      env:
+        PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+        HUSKY: "0"
+      run: pnpm install --frozen-lockfile

@@ -1,0 +1,60 @@
+name: PR Healthcheck
+description: Automatic pull request and main runs are off. Start this manually from Actions.
+
+concurrency:
+  group: pr-healthcheck-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+on:
+  workflow_dispatch:
+
+jobs:
+  define-run:
+    name: Define run
+    runs-on: ubuntu-latest
+    outputs:
+      app-name: ${{ steps.extract.outputs.app-name }}
+      specs-type: ${{ steps.extract.outputs.specs-type }}
+      spec-names: ${{ steps.extract.outputs.spec-names }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      - name: Read the commit message
+        id: extract
+        run: |
+          MSG=$(git -c core.quotePath=false log -1 --pretty=%B)
+          if [[ "$MSG" =~ @typicode ]]; then
+            echo "app-name=typicode" >> "$GITHUB_OUTPUT"
+            echo "specs-type=api" >> "$GITHUB_OUTPUT"
+            DEFAULT_SPEC=todos
+          else
+            echo "app-name=bbc" >> "$GITHUB_OUTPUT"
+            echo "specs-type=web" >> "$GITHUB_OUTPUT"
+            DEFAULT_SPEC=test-fixture-usage
+          fi
+
+          if [[ "$MSG" =~ __@full__ ]]; then
+            echo "spec-names=" >> "$GITHUB_OUTPUT"
+          elif [[ "$MSG" =~ __([^_]+)__ ]]; then
+            echo "spec-names=${BASH_REMATCH[1]}" >> "$GITHUB_OUTPUT"
+          else
+            echo "spec-names=${DEFAULT_SPEC}" >> "$GITHUB_OUTPUT"
+          fi
+
+  test:
+    name: Test
+    needs: define-run
+    uses: ./.github/workflows/base-test.yml
+    with:
+      APP: ${{ needs.define-run.outputs.app-name }}
+      ENV: prod
+      SPECS_TYPE: ${{ needs.define-run.outputs.specs-type }}
+      SPEC_NAMES: ${{ needs.define-run.outputs.spec-names }}
+      HTML_REPORT_NAME: pr-healthcheck
+      HTML_REPORT_GENERATION: onFailure
+      TESTOMAT_REPORT_GENERATION: "false"
+      TESTOMATIO_TITLE: "[${{ needs.define-run.outputs.app-name }}] PR Healthcheck"
+    secrets: inherit

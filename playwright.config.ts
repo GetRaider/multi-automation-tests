@@ -16,7 +16,7 @@ export default defineConfig({
   outputDir: `${magicStrings.path.artifacts}/test-results`,
   use: {
     trace: "on",
-    video: envHelper.isCI ? "on" : "off",
+    video: envHelper.isCI() ? "on" : "off",
     actionTimeout: timeouts.action,
   },
   projects: [

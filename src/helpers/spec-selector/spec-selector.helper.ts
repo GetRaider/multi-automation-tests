@@ -62,7 +62,7 @@ Path: ${dir}`,
       case "api":
         return magicStrings.path.apiSpecs;
       default:
-        throw new Error(`Please specify SPECS_TYPE via: web, api or all`);
+        throw new Error(`Please specify SPECS_TYPE via: web or api`);
     }
   }
 }

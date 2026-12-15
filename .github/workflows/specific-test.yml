@@ -1,64 +1,83 @@
 name: Specific Test
-description: Manual test trigger to run specific tests via different configurations
+description: Manual test trigger
 
 on:
   workflow_dispatch:
     inputs:
-      ENV:
-        description: "Environment of running tests"
-        type: choice
-        options:
-          - prod
-          - custom
       APP:
-        description: "Spec names of running tests"
+        description: "App name"
         type: choice
         options:
           - bbc
           - typicode
-      SPEC_NAMES:
-        description: "Spec names of running tests"
-        required: true
-        default: ""
-      SPECS_FOLDER_NAME:
-        description: "Spec folder of running tests"
-        required: false
-        default: ""
-      SPECS_TYPE:
+      ENV:
+        description: "Environment"
         type: choice
-        description: "Specs type to run exact type of tests"
+        default: prod
+        options:
+          - prod
+          - custom
+      SPECS_TYPE:
+        description: "Specs type"
+        type: choice
+        default: web
         options:
           - web
           - api
+      SPEC_NAMES:
+        description: "Spec file names, comma-separated. Empty runs every spec for the app and type."
+        required: false
+        default: ""
+      SPECS_FOLDER_NAME:
+        description: "Folder under the app specs directory"
+        required: false
+        default: ""
       IS_PARALLEL_RUN:
+        description: "Run specs in parallel"
         type: choice
-        description: "Is parallel flag to choose a run mode or not"
+        default: "false"
         options:
-          - true
-          - false
+          - "true"
+          - "false"
       CUSTOM_WEB_URL:
-        description: "Custom web url of running tests"
+        description: "Custom web url"
         required: false
+        default: ""
       CUSTOM_API_URL:
-        description: "Custom api url of running tests"
+        description: "Custom api url"
         required: false
+        default: ""
+      HTML_REPORT_GENERATION:
+        description: "HTML report generation"
+        type: choice
+        default: onFailure
+        options:
+          - onFailure
+          - "true"
+          - "false"
+      TESTOMAT_REPORT_GENERATION:
+        description: "Testomat report generation"
+        type: choice
+        default: "true"
+        options:
+          - "true"
+          - "false"
 
 jobs:
   specific-test:
-    name: "Specific Test Run"
-    uses: ./.github/workflows/reusable-test.yml
+    name: Specific Test Run
+    uses: ./.github/workflows/base-test.yml
     with:
       APP: ${{ inputs.APP }}
       ENV: ${{ inputs.ENV }}
       SPEC_NAMES: ${{ inputs.SPEC_NAMES }}
       SPECS_TYPE: ${{ inputs.SPECS_TYPE }}
       SPECS_FOLDER_NAME: ${{ inputs.SPECS_FOLDER_NAME }}
-      HTML_REPORT_GENERATION: ${{ inputs.HTML_REPORT_GENERATION }}
-      HTML_REPORT_NAME: "specific"
-      TESTOMAT_REPORT_GENERATION: ${{ inputs.TESTOMAT_REPORT_GENERATION }}
-      TESTOMATIO_TITLE: "Specific"
       IS_PARALLEL_RUN: ${{ inputs.IS_PARALLEL_RUN }}
       CUSTOM_WEB_URL: ${{ inputs.CUSTOM_WEB_URL }}
       CUSTOM_API_URL: ${{ inputs.CUSTOM_API_URL }}
-    secrets:
-      TESTOMAT_API_KEY: ${{ secrets.TESTOMAT_API_KEY }}
+      HTML_REPORT_GENERATION: ${{ inputs.HTML_REPORT_GENERATION }}
+      HTML_REPORT_NAME: specific
+      TESTOMAT_REPORT_GENERATION: ${{ inputs.TESTOMAT_REPORT_GENERATION }}
+      TESTOMATIO_TITLE: "[${{ inputs.APP }}] Specific"
+    secrets: inherit

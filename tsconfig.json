@@ -16,6 +16,7 @@
     "esModuleInterop": true,
     "useDefineForClassFields": false,
     "experimentalDecorators": true,
+    "baseUrl": ".",
     "paths": {
       "@shared-api/*": ["./src/apps/shared/api/*"],
       "@shared-web/*": ["./src/apps/shared/web/*"],

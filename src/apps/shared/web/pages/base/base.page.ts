@@ -5,7 +5,7 @@ import { promiseHelper } from "@helpers/promise/promise.helper";
 import { loggerHelper } from "@helpers/logger/logger.helper";
 import { ClassLog } from "../../../../../decorators/logger.decorator";
 import { BaseElement } from "../../elements/base/base.element";
-import { IIsOpenOpts } from "../index.pages";
+import { IIsOpenOpts } from "./base.page.types";
 import { ElementFinderHelper } from "@helpers/element-finder/element-finder.helper";
 
 const logger = loggerHelper.get("BasePo");
@@ -31,16 +31,13 @@ export abstract class BasePage {
     let { retry = 0 } = options;
     const { timeout = timeouts.isPageOpen, shouldWaitForExist = false } =
       options;
-    const isDisplayedPromises = this.staticElements.map(element => {
-      return shouldWaitForExist
-        ? element.waitUntilExist(timeout, { throwError: false })
-        : element.waitUntilDisplayed(timeout, { throwError: false });
-    });
     do {
-      const result = promiseHelper.allTrue(isDisplayedPromises);
-      if (result) {
-        return result;
-      }
+      const checks = this.staticElements.map(element =>
+        shouldWaitForExist
+          ? element.waitUntilExist(timeout, { throwError: false })
+          : element.waitUntilDisplayed(timeout, { throwError: false }),
+      );
+      if (await promiseHelper.allTrue(checks)) return true;
     } while (retry-- > 0);
     return false;
   }

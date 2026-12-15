@@ -19,7 +19,7 @@
 | -------------------------- | --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
 | \*APP                      | `bbc`                       | required app name                                                                                                                   |
 | \*ENV                      | `prod`                      | required env, default `prod`                                                                                                        |
-| \*SPECS_TYPE               | `web`                       | required specs type to run. Can be: `all` or `ui`                                                                                   |
+| \*SPECS_TYPE               | `web`                       | required specs type to run. Can be: `web` or `api`                                                                                  |
 | SPEC_NAMES                 | `sign-in,test-helper-usage` | requirespecs names separated by comma which will be executed locally, if no or disabled will execute all specs, disabled by default |
 | TEST_RETRY                 | `1`                         | retries N times if test fails, disabled by default                                                                                  |
 | TEST_TIMEOUT               | `30_000`                    | custom test timeout, disabled by default                                                                                            |
@@ -47,8 +47,6 @@
 
 `pnpm test:headless`
 
-## CI test/s execution by the "Specific Test" trigger:
+## CI
 
-1. Navigate to the "Specific Test Run" CI trigger
-2. Click the "Run workflow" drop-down
-3. Select a branch, write a spec name/s by comma separated, and select specs type
+Manual run: Actions → Specific Test → Run workflow. `SPEC_NAMES` can be empty, which runs every spec for the selected app and type. The PR healthcheck workflow does not run on pull requests or on `main`.

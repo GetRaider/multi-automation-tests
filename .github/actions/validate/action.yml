@@ -1,0 +1,13 @@
+name: Validate
+description: Verify the test environment and run the type and lint checks
+
+runs:
+  using: composite
+  steps:
+    - name: Verify env config
+      shell: bash
+      run: pnpm run verify-env
+
+    - name: Code check
+      shell: bash
+      run: pnpm run codeCheck

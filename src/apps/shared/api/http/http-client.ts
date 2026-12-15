@@ -4,7 +4,7 @@ import {
   IBaseApiRequestArgs,
   IGenericHttpResponse,
   Method,
-} from "../index.api";
+} from "./http.types";
 import { loggerHelper } from "@helpers/logger/logger.helper";
 
 const logger = loggerHelper.get("Http-Client");

@@ -1,6 +1,6 @@
 import { Locator } from "@playwright/test";
 
-import { BaseElement } from "../index.elements";
+import { BaseElement } from "../base/base.element";
 import { loggerHelper } from "@helpers/index.helpers";
 
 const log = loggerHelper.get("InputElement");

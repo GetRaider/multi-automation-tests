@@ -10,3 +10,5 @@ node_modules/
 .env
 .tsbuildinfo
 logs/
+# Playwright CLI output (may contain credentials)
+.playwright-cli/
