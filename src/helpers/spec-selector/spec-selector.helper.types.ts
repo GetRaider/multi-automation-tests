@@ -5,4 +5,5 @@ export interface IGetFilteredNamesArgs {
 
 export interface ISpecSelectorHelper {
   get: () => string[];
+  getDir: () => string;
 }

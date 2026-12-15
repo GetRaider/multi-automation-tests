@@ -20,3 +20,18 @@ export const signInValidationMessageCases = {
       "That password isn’t right. You can try again or create a new password",
   },
 };
+
+export const webscraperLogin = {
+  username: "webscraper",
+  sessionCookie: "wss-logged-in",
+  path: {
+    login: "/test-sites/website-state-setup-login",
+    protected: "/test-sites/website-state-setup",
+  },
+  message: {
+    usernameRequired: "Username is required.",
+    usernameInvalid: "Invalid username.",
+    passwordRequired: "Password is required.",
+    passwordInvalid: "Invalid password.",
+  },
+};

@@ -2,6 +2,9 @@ export const defaultEnvVariables = `ENV=prod
 
 APP=bbc
 #APP=typicode
+#APP=webscraper
+
+#WEBSCRAPER_PASSWORD=
 
 SPECS_TYPE=web
 #SPECS_TYPE=api

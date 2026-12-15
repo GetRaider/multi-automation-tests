@@ -27,7 +27,10 @@ export class ElementFinderHelper {
     return this.pwPage.getByLabel(text, options);
   }
 
-  role(role: AttributeRoles, options: IPwFinderOpts = {}): Locator {
+  role(
+    role: AttributeRoles,
+    options: IPwFinderOpts & { name?: string } = {},
+  ): Locator {
     return this.pwPage.getByRole(role, options);
   }
 

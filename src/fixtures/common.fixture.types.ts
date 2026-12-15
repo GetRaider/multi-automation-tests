@@ -4,6 +4,7 @@ import { MainService } from "../apps/bbc/web/main/main.service";
 import { SearchService } from "../apps/bbc/web/search/search.service";
 import { SignInService } from "../apps/bbc/web/sign-in/sign-in.service";
 import { SportService } from "../apps/bbc/web/sport/sport.service";
+import { LoginService } from "../apps/webscraper/web/login/login.service";
 import { TodoController } from "../apps/typicode/api/todo/todo.controller";
 import { AuthController } from "@shared-api/controllers/auth/auth.controller";
 
@@ -28,6 +29,9 @@ export type WebApps = {
     search: SearchService;
     signIn: SignInService;
     sport: SportService;
+  };
+  webscraper: {
+    login: LoginService;
   };
 };
 

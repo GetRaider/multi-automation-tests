@@ -62,9 +62,20 @@ on:
         type: string
         required: false
         default: ""
+      REF:
+        description: "Git ref of this repo to run when a product repo calls the workflow. Ignored for runs started in this repo."
+        type: string
+        required: false
+        default: main
     secrets:
       TESTOMAT_API_KEY:
         description: "Testomat API key"
+        required: false
+      WEBSCRAPER_PASSWORD:
+        description: "Password of the webscraper.io test account"
+        required: false
+      CHECKOUT_TOKEN:
+        description: "Token that can read this repo. Required when a private product repo calls the workflow."
         required: false
 
 jobs:
@@ -85,9 +96,20 @@ jobs:
       HTML_REPORT_GENERATION: ${{ inputs.HTML_REPORT_GENERATION }}
       TESTOMAT_REPORT_GENERATION: ${{ inputs.TESTOMAT_REPORT_GENERATION }}
       TESTOMAT_API_KEY: ${{ secrets.TESTOMAT_API_KEY }}
+      WEBSCRAPER_PASSWORD: ${{ secrets.WEBSCRAPER_PASSWORD }}
     steps:
+      # A product repo call checks out that product by default. Pin this suite instead.
       - name: Checkout
+        if: github.repository == 'GetRaider/multi-automation-tests'
         uses: actions/checkout@v4
+
+      - name: Checkout automation tests
+        if: github.repository != 'GetRaider/multi-automation-tests'
+        uses: actions/checkout@v4
+        with:
+          repository: GetRaider/multi-automation-tests
+          ref: ${{ inputs.REF }}
+          token: ${{ secrets.CHECKOUT_TOKEN || github.token }}
 
       - name: Install
         uses: ./.github/actions/install

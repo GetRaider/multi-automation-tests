@@ -8,6 +8,8 @@ import { envHelper } from "@helpers/env/env.helper";
 export default defineConfig({
   globalTimeout: timeouts.testRun,
   timeout: timeouts.test,
+  // File names alone would also match other apps and nested checkouts.
+  testDir: specSelectorHelper.getDir(),
   testMatch: specSelectorHelper.get(),
   forbidOnly: envHelper.isCI(),
   retries: configHelper.getTestRetry(),

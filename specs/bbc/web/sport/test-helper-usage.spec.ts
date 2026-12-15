@@ -15,7 +15,7 @@ testHelper.runSuite({
       test: async ({ web }) => {
         const allCurrentMatches =
           await web.app.bbc.sport.getAllCurrentMatches();
-        expect(allCurrentMatches.length).toBeGreaterThanOrEqual(0);
+        expect(allCurrentMatches.length).toBeGreaterThan(0);
         console.debug({ allCurrentMatches });
       },
     },

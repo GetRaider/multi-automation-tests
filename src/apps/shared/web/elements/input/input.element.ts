@@ -10,6 +10,10 @@ export class InputElement extends BaseElement {
     super(element);
   }
 
+  async getType(): Promise<string> {
+    return this.element.getAttribute("type");
+  }
+
   async fill(
     text: string,
     { timeout, throwError = true }: IFillParams = {},

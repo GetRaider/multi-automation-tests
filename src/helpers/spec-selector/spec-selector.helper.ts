@@ -16,9 +16,15 @@ class SpecSelectorHelper implements ISpecSelectorHelper {
 
   get(): string[] {
     return this.getFilteredNames({
-      allSpecNames: this.getAllNamesByDir(this.getFullDir()),
+      allSpecNames: this.getAllNamesByDir(this.getDir()),
       desiredSpecNames: this.getDesiredNames(SPEC_NAMES),
     });
+  }
+
+  getDir(): string {
+    return `${this.getRootDirByType(SPECS_TYPE)}${
+      SPECS_FOLDER_NAME?.length ? `/${SPECS_FOLDER_NAME}` : ""
+    }`;
   }
 
   private getDesiredNames(currentSpecNamesString: string): string[] {
@@ -47,12 +53,6 @@ class SpecSelectorHelper implements ISpecSelectorHelper {
 Path: ${dir}`,
       })
       .map(specFilePath => path.basename(specFilePath));
-  }
-
-  private getFullDir(): string {
-    return `${this.getRootDirByType(SPECS_TYPE)}${
-      SPECS_FOLDER_NAME?.length ? `/${SPECS_FOLDER_NAME}` : ""
-    }`;
   }
 
   private getRootDirByType(type: string): string {

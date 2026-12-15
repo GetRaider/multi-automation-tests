@@ -16,6 +16,14 @@ export const magicStrings = {
           },
         },
       },
+      webscraper: {
+        web: {
+          prod: {
+            base: "https://webscraper.io",
+          },
+        },
+        api: {},
+      },
       typicode: {
         web: {},
         api: {

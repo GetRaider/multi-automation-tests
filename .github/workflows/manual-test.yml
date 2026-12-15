@@ -1,5 +1,5 @@
 name: Specific Test
-description: Manual test trigger
+# Manual test trigger
 
 on:
   workflow_dispatch:
@@ -10,6 +10,7 @@ on:
         options:
           - bbc
           - typicode
+          - webscraper
       ENV:
         description: "Environment"
         type: choice

@@ -1,5 +1,5 @@
 name: PR Healthcheck
-description: Automatic pull request and main runs are off. Start this manually from Actions.
+# Automatic pull request and main runs are off. Start this manually from Actions.
 
 concurrency:
   group: pr-healthcheck-${{ github.workflow }}-${{ github.ref }}
