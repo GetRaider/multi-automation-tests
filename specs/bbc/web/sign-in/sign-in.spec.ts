@@ -9,7 +9,6 @@ import { magicStrings } from "@constants/magic-strings.constants";
 
 testHelper.runSuite({
   name: "Sign-In, Negative validations",
-  type: "web",
   beforeEach: async ({ web }) => {
     await web.browser.openUrl(
       magicStrings.url.apps.bbc.web[envHelper.getEnv()].signIn,
@@ -18,6 +17,7 @@ testHelper.runSuite({
   tests: [
     {
       name: `Submitting with an empty 'email' field`,
+      testCaseId: "BBC1",
       test: async ({ web }) => {
         await web.app.bbc.signIn.submit();
         expect(
@@ -30,6 +30,7 @@ testHelper.runSuite({
     },
     {
       name: `Submitting with filled by invalid email text`,
+      testCaseId: "BBC2",
       test: async ({ web }) => {
         await web.app.bbc.signIn.enterEmail("a");
         await web.app.bbc.signIn.submit();
@@ -43,6 +44,7 @@ testHelper.runSuite({
     },
     {
       name: `Submitting with existing email and empty password`,
+      testCaseId: "BBC3",
       test: async ({ web }) => {
         await web.app.bbc.signIn.enterEmail(existingEmail);
         await web.app.bbc.signIn.submit();
@@ -63,6 +65,7 @@ testHelper.runSuite({
     },
     {
       name: `Submitting with existing email and too short password`,
+      testCaseId: "BBC4",
       test: async ({ web }) => {
         await web.app.bbc.signIn.enterEmail(existingEmail);
         await web.app.bbc.signIn.submit();
@@ -78,6 +81,7 @@ testHelper.runSuite({
     },
     {
       name: `Submitting with existing email and correct by length with only letter`,
+      testCaseId: "BBC5",
       test: async ({ web }) => {
         await web.app.bbc.signIn.enterEmail(existingEmail);
         await web.app.bbc.signIn.submit();
@@ -94,6 +98,7 @@ testHelper.runSuite({
     },
     {
       name: `Submitting with existing email and correct by length with only numbers`,
+      testCaseId: "BBC6",
       test: async ({ web }) => {
         await web.app.bbc.signIn.enterEmail(existingEmail);
         await web.app.bbc.signIn.submit();
@@ -110,6 +115,7 @@ testHelper.runSuite({
     },
     {
       name: `Submitting with existing email and correct by length with non-match password`,
+      testCaseId: "BBC7",
       test: async ({ web }) => {
         await web.app.bbc.signIn.enterEmail(existingEmail);
         await web.app.bbc.signIn.submit();

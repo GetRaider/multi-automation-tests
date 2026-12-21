@@ -3,10 +3,10 @@ import { testHelper } from "@helpers/test/test.helper";
 
 testHelper.runSuite({
   name: "Todos controller, Get all",
-  type: "api",
   tests: [
     {
       name: "Successful request and all properties are existed",
+      testCaseId: "TC1",
       test: async ({ api }) => {
         const { data: todos, status } = await api.app.typicode.todo.getAll();
         expect(status).toBe(200);

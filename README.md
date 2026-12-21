@@ -15,20 +15,21 @@
 
 ## Environment Variables
 
-| Variable                   | Example                     | Description                                                                                                                         |
-| -------------------------- | --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| \*APP                      | `bbc`                       | required app name                                                                                                                   |
-| \*ENV                      | `prod`                      | required env, default `prod`                                                                                                        |
-| \*SPECS_TYPE               | `web`                       | required specs type to run. Can be: `web` or `api`                                                                                  |
-| SPEC_NAMES                 | `sign-in,test-helper-usage` | requirespecs names separated by comma which will be executed locally, if no or disabled will execute all specs, disabled by default |
-| WEBSCRAPER_PASSWORD        | `password`                  | password of the webscraper.io test account, needed by the `webscraper` specs                                                        |
-| TEST_RETRY                 | `1`                         | retries N times if test fails, disabled by default                                                                                  |
-| TEST_TIMEOUT               | `30_000`                    | custom test timeout, disabled by default                                                                                            |
-| TEST_RUN_TIMEOUT           | `120_000`                   | custom test runner timeout, disabled by default                                                                                     |
-| LOG_LEVEL                  | `DEBUG`                     | desired log level, disabled by default. Can be: ALL, TRACE, INFO, DEBUG                                                             |
-| TESTOMAT_REPORT_GENERATION | `false`                     | desired option to generate testomat test run report or not. Can be: true or false                                                   |
-| TESTOMATIO_TITLE           | `your own title`            | desired testomat test run report title to run locally.                                                                              |
-| TESTOMAT_API_KEY           | `api key`                   | testomat api key to run locally. Can be taken from GH actions secrets or lastPass note                                              |
+| Variable                   | Example                     | Description                                                                                             |
+| -------------------------- | --------------------------- | ------------------------------------------------------------------------------------------------------- |
+| \*APP                      | `bbc`                       | required app name                                                                                       |
+| \*ENV                      | `prod`                      | required env, default `prod`                                                                            |
+| \*SPECS_TYPE               | `web`                       | required specs type to run. Can be: `web` or `api`                                                      |
+| SPECS_REGEX                | `sign-in,test-helper-usage` | spec file names, or `@tags`, separated by comma (not both). Each entry is a regex. Empty runs all specs |
+| EXCLUDE_SPECS_REGEX        | `@WEBSCRAPER-LOGIN-1`       | spec file names, or `@tags`, to leave out. Same format as `SPECS_REGEX`                                 |
+| WEBSCRAPER_PASSWORD        | `password`                  | password of the webscraper.io test account, needed by the `webscraper` specs                            |
+| TEST_RETRY                 | `1`                         | retries N times if test fails, disabled by default                                                      |
+| TEST_TIMEOUT               | `30_000`                    | custom test timeout, disabled by default                                                                |
+| TEST_RUN_TIMEOUT           | `120_000`                   | custom test runner timeout, disabled by default                                                         |
+| LOG_LEVEL                  | `DEBUG`                     | desired log level, disabled by default. Can be: ALL, TRACE, INFO, DEBUG                                 |
+| TESTOMAT_REPORT_GENERATION | `false`                     | desired option to generate testomat test run report or not. Can be: true or false                       |
+| TESTOMATIO_TITLE           | `your own title`            | desired testomat test run report title to run locally.                                                  |
+| TESTOMAT_API_KEY           | `api key`                   | testomat api key to run locally. Can be taken from GH actions secrets or lastPass note                  |
 
 ## Local test/s execution by mods:
 
@@ -52,7 +53,7 @@
 
 Manual runs from Actions:
 
-- **Specific Test** chooses the app, type, and spec names. An empty `SPEC_NAMES` runs every spec for that app and type.
+- **Specific Test** chooses the app, type, and spec names or tags. An empty `SPECS_REGEX` runs every spec for that app and type.
 - **Smoke** runs `test-fixture-usage` for `bbc`, `todos` for `typicode`, or `login-smoke` for `webscraper`.
 - **Regression** runs every `bbc` web spec, every `typicode` api spec and every `webscraper` web spec.
 - **PR Healthcheck** does not run on pull requests or on `main`.

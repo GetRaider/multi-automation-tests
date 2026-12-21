@@ -4,21 +4,37 @@ import { fileHelper } from "../file/file.helper";
 import { magicStrings } from "@constants/magic-strings.constants";
 import { processEnv } from "../processEnv/processEnv.helper";
 import { configHelper } from "../config/config.helper";
+import { loggerHelper } from "../logger/logger.helper";
 import {
-  IGetFilteredNamesArgs,
+  ISpecSelector,
   ISpecSelectorHelper,
 } from "./spec-selector.helper.types";
 
-const { SPEC_NAMES, SPECS_TYPE, SPECS_FOLDER_NAME } = processEnv;
+const { SPECS_REGEX, EXCLUDE_SPECS_REGEX, SPECS_TYPE, SPECS_FOLDER_NAME } =
+  processEnv;
+const log = loggerHelper.get("SpecSelectorHelper");
 
 class SpecSelectorHelper implements ISpecSelectorHelper {
   private readonly excludeTextOnParallelRun = "";
 
   get(): string[] {
-    return this.getFilteredNames({
-      allSpecNames: this.getAllNamesByDir(this.getDir()),
-      desiredSpecNames: this.getDesiredNames(SPEC_NAMES),
-    });
+    const include = this.parse("SPECS_REGEX", SPECS_REGEX);
+    const exclude = this.parse("EXCLUDE_SPECS_REGEX", EXCLUDE_SPECS_REGEX);
+    return this.getAllNamesByDir(this.getDir()).filter(
+      fileName =>
+        (include?.isTags !== false || include.regex.test(fileName)) &&
+        (exclude?.isTags !== false || !exclude.regex.test(fileName)),
+    );
+  }
+
+  getGrep(): RegExp | undefined {
+    const include = this.parse("SPECS_REGEX", SPECS_REGEX);
+    return include?.isTags ? include.regex : undefined;
+  }
+
+  getGrepInvert(): RegExp | undefined {
+    const exclude = this.parse("EXCLUDE_SPECS_REGEX", EXCLUDE_SPECS_REGEX);
+    return exclude?.isTags ? exclude.regex : undefined;
   }
 
   getDir(): string {
@@ -27,21 +43,22 @@ class SpecSelectorHelper implements ISpecSelectorHelper {
     }`;
   }
 
-  private getDesiredNames(currentSpecNamesString: string): string[] {
-    return currentSpecNamesString?.length
-      ? currentSpecNamesString.split(",")
-      : [];
-  }
+  // Entries starting with "@" select tests by tag, the others select spec files
+  private parse(variable: string, value?: string): ISpecSelector | undefined {
+    const entries = (value ?? "")
+      .split(",")
+      .map(entry => entry.trim())
+      .filter(Boolean);
+    if (!entries.length) return undefined;
 
-  private getFilteredNames(args: IGetFilteredNamesArgs): string[] {
-    const { allSpecNames, desiredSpecNames } = args;
-    return desiredSpecNames.length
-      ? allSpecNames.filter(specFileName => {
-          return desiredSpecNames.some(desiredSpecName =>
-            specFileName.includes(desiredSpecName),
-          );
-        })
-      : allSpecNames;
+    const isTags = entries.every(entry => entry.startsWith("@"));
+    if (!isTags && entries.some(entry => entry.startsWith("@"))) {
+      throw new Error(`${variable} takes file names or @tags, not both`);
+    }
+
+    const regex = new RegExp(entries.join("|"));
+    log.trace(`${variable}: ${isTags ? "tags" : "file names"} ${regex}`);
+    return { regex, isTags };
   }
 
   private getAllNamesByDir(dir: string): string[] {

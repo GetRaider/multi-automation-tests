@@ -11,6 +11,8 @@ export default defineConfig({
   // File names alone would also match other apps and nested checkouts.
   testDir: specSelectorHelper.getDir(),
   testMatch: specSelectorHelper.get(),
+  grep: specSelectorHelper.getGrep(),
+  grepInvert: specSelectorHelper.getGrepInvert(),
   forbidOnly: envHelper.isCI(),
   retries: configHelper.getTestRetry(),
   fullyParallel: configHelper.isParallelRun() || undefined,

@@ -48,7 +48,7 @@ jobs:
       REF: ${{ inputs.REF || 'main' }}
       ENV: prod
       SPECS_TYPE: ${{ inputs.APP == 'typicode' && 'api' || 'web' }}
-      SPEC_NAMES: ${{ inputs.APP == 'typicode' && 'todos' || inputs.APP == 'webscraper' && 'login-smoke' || 'test-fixture-usage' }}
+      SPECS_REGEX: ${{ inputs.APP == 'typicode' && 'todos' || inputs.APP == 'webscraper' && 'login-smoke' || 'test-fixture-usage' }}
       IS_PARALLEL_RUN: "false"
       HTML_REPORT_NAME: smoke
       HTML_REPORT_GENERATION: onFailure

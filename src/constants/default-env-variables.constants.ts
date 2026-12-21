@@ -9,11 +9,14 @@ APP=bbc
 SPECS_TYPE=web
 #SPECS_TYPE=api
 
-SPEC_NAMES=test-helper-usage
+SPECS_REGEX=test-helper-usage
 #test-helper-usage
 #test-fixture-usage
 #sign-in
 #todos
+#@WEBSCRAPER-LOGIN-1
+
+#EXCLUDE_SPECS_REGEX=
 
 #SPECS_FOLDER_NAME=
 

@@ -1,31 +1,29 @@
-import { IApi, IWeb } from "@fixtures/common.fixture.types";
-
-export interface IExecution {
-  web?: IWeb;
-  api?: IApi;
-}
+import { IFixtures } from "@fixtures/common.fixture.types";
 
 export interface ISuiteArgs {
   name: string;
   tests: ITest[];
-  // It doesn't have 'web' because it creates 'page' fixture in before each hook per each test
-  beforeAll?: (params: Pick<IExecution, "api">) => Promise<void>;
-  beforeEach?: (params: IExecution) => Promise<void>;
-  // It doesn't have 'web' because it creates 'page' fixture in before each hook per each test
-  afterAll?: (params: Pick<IExecution, "api">) => Promise<void>;
-  afterEach?: (params: IExecution) => Promise<void>;
-  type: "web" | "api";
+  beforeEach?: (fixtures: IFixtures) => Promise<void>;
+  afterEach?: (fixtures: IFixtures) => Promise<void>;
+  // Only API is available because web inits in beforeEach per each test
+  beforeAll?: (fixtures: Pick<IFixtures, "api">) => Promise<void>;
+  // Only API is available because web inits in beforeEach per each test
+  afterAll?: (fixtures: Pick<IFixtures, "api">) => Promise<void>;
+  tags?: string[];
+  retries?: number;
+  disable?: IDisable;
 }
 
 export interface ITest {
   name: string;
-  // TODO: Make required arg
-  testCaseId?: string;
-  test: (args: IExecution) => Promise<void>;
-  skip?: ISkipDetails;
+  testCaseId: string;
+  test: (fixtures: IFixtures) => Promise<void>;
+  disable?: IDisable;
+  tags?: string[];
+  timeout?: number;
 }
 
-export interface ISkipDetails {
+export interface IDisable {
   reason: string;
   link?: string;
   env?: string;

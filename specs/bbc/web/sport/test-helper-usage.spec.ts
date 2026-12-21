@@ -4,7 +4,6 @@ import { testHelper } from "@helpers/test/test.helper";
 
 testHelper.runSuite({
   name: "Sport section",
-  type: "web",
   beforeEach: async ({ web }) =>
     await web.browser.openUrl(
       `${envHelper.getBaseUrl()}/sport/football/scores-fixtures`,
@@ -12,6 +11,7 @@ testHelper.runSuite({
   tests: [
     {
       name: "Some matches are present",
+      testCaseId: "1",
       test: async ({ web }) => {
         const allCurrentMatches =
           await web.app.bbc.sport.getAllCurrentMatches();
@@ -21,10 +21,8 @@ testHelper.runSuite({
     },
     {
       name: `Header is present`,
+      testCaseId: "1",
       test: async ({ web }) => {
-        await web.browser.openUrl(
-          `${envHelper.getBaseUrl()}/sport/football/scores-fixtures`,
-        );
         expect(await web.app.bbc.sport.isHeaderDisplayed()).toBeTruthy();
       },
     },

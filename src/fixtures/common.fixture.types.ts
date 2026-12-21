@@ -1,3 +1,9 @@
+import type {
+  PlaywrightTestArgs,
+  PlaywrightTestOptions,
+  PlaywrightWorkerArgs,
+  PlaywrightWorkerOptions,
+} from "@playwright/test";
 import { BrowserHelper } from "@helpers/browser/browser.helper";
 import { HttpClient } from "@shared-api/http/http-client";
 import { MainService } from "../apps/bbc/web/main/main.service";
@@ -8,10 +14,16 @@ import { LoginService } from "../apps/webscraper/web/login/login.service";
 import { TodoController } from "../apps/typicode/api/todo/todo.controller";
 import { AuthController } from "@shared-api/controllers/auth/auth.controller";
 
-export interface IFixtures {
+export interface IAppFixtures {
   web: IWeb;
   api: IApi;
 }
+
+export type IFixtures = PlaywrightTestArgs &
+  PlaywrightTestOptions &
+  PlaywrightWorkerArgs &
+  PlaywrightWorkerOptions &
+  IAppFixtures;
 
 export interface IWeb {
   app: WebApps;

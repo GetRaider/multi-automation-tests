@@ -25,8 +25,8 @@ on:
         options:
           - web
           - api
-      SPEC_NAMES:
-        description: "Spec file names, comma-separated. Empty runs every spec for the app and type."
+      SPECS_REGEX:
+        description: "Spec file names or @tags, comma-separated. Empty runs every spec for the app and type."
         required: false
         default: ""
       SPECS_FOLDER_NAME:
@@ -71,7 +71,7 @@ jobs:
     with:
       APP: ${{ inputs.APP }}
       ENV: ${{ inputs.ENV }}
-      SPEC_NAMES: ${{ inputs.SPEC_NAMES }}
+      SPECS_REGEX: ${{ inputs.SPECS_REGEX }}
       SPECS_TYPE: ${{ inputs.SPECS_TYPE }}
       SPECS_FOLDER_NAME: ${{ inputs.SPECS_FOLDER_NAME }}
       IS_PARALLEL_RUN: ${{ inputs.IS_PARALLEL_RUN }}

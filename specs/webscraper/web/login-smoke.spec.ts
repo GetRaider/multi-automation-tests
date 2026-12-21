@@ -7,7 +7,6 @@ const { username, path } = webscraperLogin;
 
 testHelper.runSuite({
   name: "Login, smoke",
-  type: "web",
   tests: [
     {
       testCaseId: "WEBSCRAPER-LOGIN-1",

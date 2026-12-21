@@ -51,7 +51,7 @@ Automated checks:
 2. The spec passes 5 times in a row with retries off:
 
    ```bash
-   ENV=prod APP=<app> SPECS_TYPE=<web|api> SPECS_FOLDER_NAME= SPEC_NAMES=<spec name> TEST_RETRY=0 pnpm exec playwright test --repeat-each=5
+   ENV=prod APP=<app> SPECS_TYPE=<web|api> SPECS_FOLDER_NAME= SPECS_REGEX=<spec name> EXCLUDE_SPECS_REGEX= TEST_RETRY=0 pnpm exec playwright test --repeat-each=5
    ```
 
    Pass all the variables, because a local `.env` can silently narrow the run.
@@ -68,9 +68,9 @@ A test nobody runs protects nothing. Each case gets a suite in the plan, approve
 | Suite        | What goes in                                              | How it gets there                                                                                   |
 | ------------ | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
 | `regression` | Every test. The default.                                   | Automatic for `bbc` web, `typicode` api and `webscraper` web. A new app or type needs its own job in `regression-test.yml`. |
-| `smoke`      | Critical paths only: fast, stable, safe to run on any push | Also add the spec name to `SPEC_NAMES` in `smoke-test.yml`, and update `README.md`, in the same PR. |
+| `smoke`      | Critical paths only: fast, stable, safe to run on any push | Also add the spec name to `SPECS_REGEX` in `smoke-test.yml`, and update `README.md`, in the same PR. |
 
-`SPEC_NAMES` selects whole spec files, so a smoke case goes into a spec that holds only smoke cases.
+`SPECS_REGEX` selects whole spec files, so a smoke case goes into a spec that holds only smoke cases.
 
 Nothing runs on a schedule or on pull requests in this repository. A suite runs when you start it from Actions or a product repository calls it (`README.md`). After merge, start it or check the product's run, and use `triage-failure` if the test fails there.
 

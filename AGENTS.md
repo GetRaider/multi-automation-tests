@@ -12,7 +12,7 @@ Playwright and TypeScript tests for more than one app. Use pnpm. Do not add anot
 - `pnpm test:debug`
 - `pnpm run codeCheck` — `tsc` and eslint; run this before you call a change done
 
-`SPEC_NAMES` is a comma-separated list of spec file names. Leave it empty to run every spec for that app and type.
+`SPECS_REGEX` is a comma-separated list of spec file names or `@tags`, not both; each entry is a regex. Leave it empty to run every spec for that app and type. `EXCLUDE_SPECS_REGEX` leaves matches out.
 
 ## Layout
 
@@ -42,7 +42,7 @@ When an app has a product repository in `docs/product-sources.md`, or the user n
 - Secrets come from `.env` locally and from GitHub secrets in CI. Never write their values into specs, constants, docs or logs, and never print them in an assertion.
 - When you change an existing app, keep its page, service, and element style.
 - `specs/` is the executable suite. Test plans and planner output go to `docs/<app>/`, not there.
-- `seed.spec.ts` is only the seed for Playwright's test agents. It is not selected by `SPEC_NAMES`.
+- `seed.spec.ts` is only the seed for Playwright's test agents. It is not selected by `SPECS_REGEX`.
 
 ## Agents
 

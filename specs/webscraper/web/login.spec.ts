@@ -13,7 +13,6 @@ const requirePassword = (): string => {
 
 testHelper.runSuite({
   name: "Login",
-  type: "web",
   tests: [
     {
       testCaseId: "WEBSCRAPER-LOGIN-3",
